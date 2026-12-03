@@ -40,23 +40,17 @@ dist: check release  ## ashcrm.apk + android.json для GitHub (приложе�
 		"https://github.com/AshByteDev/crm-ashbyte-android/releases/latest/download/ashcrm.apk" > $(DIST)/github/android.json
 	@cat $(DIST)/github/android.json; echo
 
-# Выпуск (с 1.9 источник для новых телефонов — GitHub latest; GitVerse — зеркало для 0.5–0.8):
-#  * GitHub: ashcrm.apk + android.json (latest/download/…);
-#  * GitVerse: релиз + release/android.json в main (пока старые сборки его читают).
-# Ключ подписи не покидает компьютер. Токен GitVerse — ~/.android-keys/gitverse.token.
+# Выпуск только на GitHub (latest): ashcrm.apk + android.json (latest/download/…).
+# GitVerse пока не используется (нет доступа по SSH). Ключ подписи не покидает компьютер.
 publish: dist
 	@test -z "$$(git status --porcelain)" || { echo "есть незакоммиченные изменения — сначала коммит"; exit 1; }
 	@git fetch -q origin
 	@test "$$(git rev-parse HEAD)" = "$$(git rev-parse @{u})" || { echo "ветка не совпадает с GitHub — сначала git push"; exit 1; }
 	@V=$(VERSION); \
 	if gh release view "v$$V" >/dev/null 2>&1; then echo "релиз v$$V уже есть — поднимите versionCode/versionName"; exit 1; fi; \
-	git tag "v$$V" && git push -q gitverse main "v$$V" && \
+	git tag "v$$V" && git push -q origin "v$$V" && \
 	gh release create "v$$V" $(DIST)/ashcrm.apk $(DIST)/github/android.json --title "AshCRM $$V" --notes-file release/notes.txt --target "$$(git rev-parse HEAD)" && \
-	URL=$$(python3 -I scripts/gitverse_release.py "v$$V" $(DIST)/ashcrm.apk release/notes.txt) && \
-	python3 -I scripts/android_json.py app/build/outputs/apk/release/output-metadata.json $(DIST)/ashcrm.apk app/build.gradle.kts release "$$URL" > release/android.json && \
-	git add release/android.json && git commit -q -m "Выпуск $$V: release/android.json → GitVerse" && \
-	git push -q origin main && git push -q gitverse main && \
-	echo "опубликовано на GitHub (latest) и GitVerse"
+	echo "опубликовано на GitHub (latest): v$$V"
 	@$(GRADLE) --stop -q  # отдать память: Gradle и компилятор Kotlin держат по нескольку ГБ
 
 emulator:         ## эмулятор без окна (Medium_Phone_API_37.0 из Android Studio)
