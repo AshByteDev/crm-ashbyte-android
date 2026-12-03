@@ -7,7 +7,7 @@ Xiaomi/Huawei/Samsung и др., каналы уведомлений, «Проч�
 Батарею приложение не тратит: в фоне оно ничего не делает, его будит только пришедший push (общее соединение
 сервисов Google). Постоянного соединения нет.
 
-* Договорённость с CRM — [`docs/ANDROID_CONTRACT.md`](docs/ANDROID_CONTRACT.md) (версия **1.15**). Главный экземпляр —
+* Договорённость с CRM — [`docs/ANDROID_CONTRACT.md`](docs/ANDROID_CONTRACT.md) (версия **1.16**). Главный экземпляр —
   `crm-ashbyte/docs/contracts/ANDROID_CONTRACT.md` (там же все контракты CRM); здесь — его точная копия.
 * Что доработать в CRM — задание хранится вместе с CRM (закрытый репозиторий).
 * Firebase — [`docs/FIREBASE.md`](docs/FIREBASE.md).
@@ -24,13 +24,17 @@ Xiaomi/Huawei/Samsung и др., каналы уведомлений, «Проч�
 | Первый запуск и настройки (разрешения, батарея, автозапуск, проверка) | `ui/Screens.kt`, `ui/Oem.kt` |
 | Версия и обновление APK (релизы GitVerse) | `update/Updater.kt` |
 | Вход по QR: сканер и разбор кода | `ui/Scanner.kt`, `data/QrLogin.kt` |
+| «Поделиться» → AshCRM (§7.7) и «Поделиться» файлом из CRM (§7.8) | `share/ShareActivity.kt`, `share/Shared.kt`, `share/ShareOut.kt` |
 
 Стек: Kotlin 2.4, Jetpack Compose (BOM 2026.09), AGP 9.5, Gradle 9.9, JDK 25 (из Android Studio), `compileSdk`/
 `targetSdk` 37, `minSdk` 26 (Android 8), Firebase BoM 35, OkHttp 5, kotlinx.serialization, CameraX + ZXing (сканер QR, без Google Play Services). Без аналитики.
 
 ## Сборка
 
-Нужны Android Studio (её JDK) и SDK в `~/Android/Sdk` — Makefile их находит сам.
+Нужны Android Studio (её JDK) и SDK в `~/Android/Sdk` — Makefile их находит сам. На Mac без Android Studio хватит
+`brew install --cask temurin@25 android-commandlinetools` и SDK через `sdkmanager --sdk_root=$HOME/Android/Sdk`
+(`platform-tools`, `platforms;android-37.0`, `build-tools;37.0.0`, для эмулятора — `emulator` и образ системы); в
+`local.properties` — `sdk.dir=$HOME/Android/Sdk` (путём целиком).
 
 ```bash
 make test      # юнит-тесты

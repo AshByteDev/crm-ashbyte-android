@@ -36,6 +36,7 @@ class App : Application() {
         if (BuildConfig.DEBUG) android.webkit.WebView.setWebContentsDebuggingEnabled(true)
         Notifier.createChannels(this)
         ru.ashcrm.app.web.Photos.clear(this)
+        java.io.File(cacheDir, ru.ashcrm.app.share.ShareOut.DIR).deleteRecursively() // shared before this process (§7.8)
         graph.scope.launch { graph.auth.load() }
         ru.ashcrm.app.net.KeepAlive.schedule(this)
     }
