@@ -1,5 +1,6 @@
 # AshCRM для Android. Сборка — локально, JDK из Android Studio (README.md).
-JAVA_HOME ?= $(HOME)/Applications/android-studio/jbr
+# JDK of Android Studio; without it (a Mac with only the command-line tools) — JDK 25 of the system (brew temurin@25)
+JAVA_HOME ?= $(shell test -d $(HOME)/Applications/android-studio/jbr && echo $(HOME)/Applications/android-studio/jbr || /usr/libexec/java_home -v 25 2>/dev/null)
 export JAVA_HOME
 export PATH := $(JAVA_HOME)/bin:$(PATH)
 SDK      ?= $(HOME)/Android/Sdk

@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Only the photos of the camera for the page (web/Photos.kt) are given out, nothing else of the app. -->
+<!-- Only the photos of the camera for the page (web/Photos.kt) and the files of «Поделиться» of the CRM
+     (share/ShareOut.kt, ANDROID_CONTRACT §7.8) are given out, nothing else of the app. -->
 <paths>
     <cache-path name="photos" path="photos/" />
+    <cache-path name="outgoing" path="outgoing/" />
 </paths>

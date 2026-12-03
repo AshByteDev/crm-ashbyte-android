@@ -32,6 +32,8 @@ import androidx.webkit.WebViewFeature
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonPrimitive
+import ru.ashcrm.app.graph
+import ru.ashcrm.app.share.ShareOut
 import ru.ashcrm.app.share.ShareRules
 import ru.ashcrm.app.share.ShareStore
 import ru.ashcrm.app.data.Portal
@@ -75,6 +77,8 @@ class CrmWeb(private val ctx: Context, private val portal: String, private val h
         layoutParams = android.view.ViewGroup.LayoutParams(android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.MATCH_PARENT)
     }
     private var mainFrameFailed = false
+    // §7.8: «Поделиться» of a file of the CRM — the WebView has no navigator.share
+    private val shareOut = ShareOut(ctx, portal, { view.settings.userAgentString }, ctx.graph.scope)
 
     init {
         with(view.settings) {
@@ -163,6 +167,7 @@ class CrmWeb(private val ctx: Context, private val portal: String, private val h
                             host.onShareEnd(cancelled = t == "share-cancel")
                         }
                     }
+                    "share-out" -> shareOut.start(msg)
                     null -> Unit
                     else -> host.onBridge(t)
                 }
